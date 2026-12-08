@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    @apply min-h-full bg-ink text-zinc-100 antialiased;
+  }
+  body {
+    font-feature-settings: 'tnum' 1, 'ss01' 1;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+  :lang(hi) body,
+  .hi {
+    font-family: 'Noto Sans Devanagari', Inter, system-ui, sans-serif;
+  }
+  ::selection {
+    background: rgba(212, 175, 55, 0.35);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/[0.06] bg-ink-700/80 backdrop-blur-sm;
+  }
+  .card-ash {
+    @apply rounded-2xl border border-blood-dark/40 bg-black/60;
+  }
+  .label {
+    @apply text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-500;
+  }
+  .display {
+    @apply font-display tracking-wide leading-none;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-gold {
+    @apply btn bg-gold text-ink shadow-gold hover:bg-gold-light;
+  }
+  .btn-ghost {
+    @apply btn border border-white/10 bg-white/[0.03] text-zinc-200 hover:bg-white/[0.07];
+  }
+  .btn-blood {
+    @apply btn bg-blood text-white shadow-blood hover:brightness-110;
+  }
+  .btn-volt {
+    @apply btn bg-volt text-white shadow-volt hover:brightness-110;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider;
+  }
+  .gold-foil {
+    background: linear-gradient(100deg, #9c7f1e 0%, #f1d67a 22%, #d4af37 40%, #fff3c4 50%, #d4af37 60%, #9c7f1e 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: foil 3.2s linear infinite;
+  }
+  .blood-text {
+    background: linear-gradient(180deg, #ff6b6e 0%, #e5383b 45%, #8b0000 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hairline {
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.6), transparent);
+    height: 1px;
+  }
+  .hairline-red {
+    background: linear-gradient(90deg, transparent, rgba(229, 56, 59, 0.8), transparent);
+    height: 1px;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+@keyframes foil {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+/* Ambient layers */
+.bg-stage {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(46, 155, 255, 0.08), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(212, 175, 55, 0.06), transparent 60%),
+    #0a0a0c;
+}
+.bg-ashylum {
+  background:
+    radial-gradient(900px 500px at 50% -10%, rgba(139, 0, 0, 0.35), transparent 65%),
+    radial-gradient(600px 400px at 50% 120%, rgba(139, 0, 0, 0.25), transparent 70%),
+    #050506;
+}
+.grain::before {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 0.9s steps(4) infinite;
+}
+.vignette::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 59;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.85) 100%);
+}
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-3%, 2%);
+  }
+  50% {
+    transform: translate(2%, -3%);
+  }
+  75% {
+    transform: translate(-2%, -1%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
